@@ -1,0 +1,39 @@
+[2025-10-15T11:51:08.566+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-15T11:51:08.601+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T11:51:08.608+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T11:51:08.609+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-15T11:51:08.661+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): pg_dump_task> on 2025-10-15 11:51:07.275044+00:00
+[2025-10-15T11:51:08.676+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'backup_postgres_to_azure', 'pg_dump_task', 'manual__2025-10-15T11:51:07.275044+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/backup_db.py', '--cfg-path', '/tmp/tmp1p9rbbgi']
+[2025-10-15T11:51:08.679+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=268) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-15T11:51:08.680+0000] {standard_task_runner.py:91} INFO - Job 4: Subtask pg_dump_task
+[2025-10-15T11:51:08.680+0000] {standard_task_runner.py:63} INFO - Started process 269 to run task
+[2025-10-15T11:51:08.779+0000] {task_command.py:426} INFO - Running <TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-15T11:51:07.275044+00:00 [running]> on host 0df21cacda11
+[2025-10-15T11:51:08.913+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='dataeng' AIRFLOW_CTX_DAG_ID='backup_postgres_to_azure' AIRFLOW_CTX_TASK_ID='pg_dump_task' AIRFLOW_CTX_EXECUTION_DATE='2025-10-15T11:51:07.275044+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-15T11:51:07.275044+00:00'
+[2025-10-15T11:51:08.914+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-15T11:51:08.928+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-10-15T11:51:08.930+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', "bash -c '/opt/***/scripts/pg_backup.sh'"]
+[2025-10-15T11:51:08.940+0000] {subprocess.py:86} INFO - Output:
+[2025-10-15T11:51:08.951+0000] {subprocess.py:93} INFO - [backup] Dumping MangoDB from postgres:5432 ...
+[2025-10-15T11:51:09.072+0000] {subprocess.py:93} INFO - pg_dump: error: query failed: ERROR:  permission denied for sequence batch_batch_id_seq
+[2025-10-15T11:51:09.073+0000] {subprocess.py:93} INFO - pg_dump: detail: Query was: SELECT last_value, is_called FROM agri.batch_batch_id_seq
+[2025-10-15T11:51:09.076+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-10-15T11:51:09.077+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-15T11:51:09.089+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-10-15T11:51:09.094+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=backup_postgres_to_azure, task_id=pg_dump_task, run_id=manual__2025-10-15T11:51:07.275044+00:00, execution_date=20251015T115107, start_date=20251015T115108, end_date=20251015T115109
+[2025-10-15T11:51:09.162+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 4 for task pg_dump_task (Bash command failed. The command returned a non-zero exit code 1.; 269)
+[2025-10-15T11:51:09.176+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-10-15T11:51:09.199+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-15T11:51:09.215+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

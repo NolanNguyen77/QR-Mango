@@ -8,7 +8,8 @@ exports.getAllProducts = async (req, res) => {
     const sql = 'SELECT * FROM agri.v_qr_lookup ORDER BY batch_id';
     const { rows } = await db.query(sql);
     res.status(200).json(rows);
-  } catch (error) {
+  } 
+  catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
@@ -28,6 +29,19 @@ exports.getProductByCode = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
+};
+
+// CRUD stubs (để bọc middleware role). Trả 501 cho tới khi hiện thực
+exports.createProduct = async (req, res) => {
+  return res.status(501).json({ message: 'Not implemented' });
+};
+
+exports.updateProduct = async (req, res) => {
+  return res.status(501).json({ message: 'Not implemented' });
+};
+
+exports.deleteProduct = async (req, res) => {
+  return res.status(501).json({ message: 'Not implemented' });
 };
 
 

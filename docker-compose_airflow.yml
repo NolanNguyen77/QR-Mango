@@ -1,0 +1,123 @@
+version: "3.8"
+
+x-airflow-env: &airflow_env
+  AIRFLOW__CORE__EXECUTOR: LocalExecutor
+  AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+  AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+  AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+  _PIP_ADDITIONAL_REQUIREMENTS: "azure-storage-blob==12.20.0"
+  # Bắt buộc để tránh lỗi quyền trên Linux:
+  AIRFLOW_UID: "50000"
+
+services:
+  # PostgreSQL CHỨA MangoDB của bạn
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 026339229
+      POSTGRES_DB: MangoDB
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d MangoDB"]
+      interval: 10s
+      retries: 10
+    networks: [airflow_net]
+
+  # Airflow Web + Scheduler (image có sẵn pg_dump)
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: airflow-with-pgclient:2.9.1
+    container_name: airflow-web
+    depends_on:
+      - airflow-db
+      - airflow-redis
+      - postgres
+    environment:
+      <<: *airflow_env
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+      # Kết nối Celery (dù LocalExecutor vẫn để broker cho đồng bộ)
+      AIRFLOW__CELERY__BROKER_URL: redis://airflow-redis:6379/0
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@airflow-db/airflow
+
+      # Thông tin DB nguồn (MangoDB) — CHỈNH SỬA ở .env cho tiện
+      POSTGRES_HOST: postgres         # 👈 dùng tên service thay vì localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: MangoDB
+      POSTGRES_USER: backup_user      # sẽ tạo user này ở bước 4
+      POSTGRES_PASSWORD: super_secret  # chỉnh ở .env
+
+      # Azure Blob
+      AZURE_BLOB_CONN_STR: ${AZURE_BLOB_CONN_STR}
+      AZURE_BLOB_CONTAINER: pg-backup
+      BACKUP_RETENTION_DAYS: 7
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/backups:/opt/airflow/backups
+      - ./scripts:/opt/airflow/scripts
+    ports:
+      - "8080:8080"
+    command: webserver
+    networks: [airflow_net]
+
+  airflow-scheduler:
+    image: airflow-with-pgclient:2.9.1
+    container_name: airflow-scheduler
+    depends_on:
+      - airflow-webserver
+    environment:
+      <<: *airflow_env
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+      AIRFLOW__CELERY__BROKER_URL: redis://airflow-redis:6379/0
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@airflow-db/airflow
+
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: MangoDB
+      POSTGRES_USER: backup_user
+      POSTGRES_PASSWORD: super_secret
+
+      AZURE_BLOB_CONN_STR: ${AZURE_BLOB_CONN_STR}
+      AZURE_BLOB_CONTAINER: pg-backup
+      BACKUP_RETENTION_DAYS: 7
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/backups:/opt/airflow/backups
+      - ./scripts:/opt/airflow/scripts
+    command: scheduler
+    networks: [airflow_net]
+
+  airflow-db:
+    image: postgres:16
+    container_name: airflow-db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      retries: 10
+    networks: [airflow_net]
+
+  airflow-redis:
+    image: redis:7
+    container_name: airflow-redis
+    networks: [airflow_net]
+
+networks:
+  airflow_net:
+
+volumes:
+  pgdata:
+  airflow_db_data:

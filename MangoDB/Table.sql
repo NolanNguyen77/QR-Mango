@@ -104,3 +104,33 @@ LEFT JOIN LATERAL (
   ORDER BY valid_from DESC
   LIMIT 1
 ) ph ON TRUE;
+
+-- (9) View tối giản cho UI
+CREATE OR REPLACE VIEW agri.v_qr_public AS
+SELECT
+  q.code,
+  p.name           AS product_name,
+  v.name           AS variety_name,
+  f.name           AS farm_name,
+  f.address,
+  b.harvest_date,
+  b.expiry_date,
+  b.grade,
+  b.postharvest_treatment,
+  ph.amount        AS current_price,
+  ph.currency,
+  COALESCE(b.status, q.status) AS status  -- quản lý status ở batch có thể ghi đè status của QR
+FROM agri.qrcode q
+JOIN agri.batch b   ON b.batch_id = q.batch_id
+JOIN agri.variety v ON v.variety_id = b.variety_id
+JOIN agri.product p ON p.product_id = v.product_id
+JOIN agri.farm f    ON f.farm_id = b.farm_id
+LEFT JOIN LATERAL (
+  SELECT amount, currency
+  FROM agri.price_history
+  WHERE variety_id = v.variety_id
+    AND price_type = 'selling'
+    AND (valid_to IS NULL OR valid_to >= CURRENT_DATE)
+  ORDER BY valid_from DESC
+  LIMIT 1
+) ph ON TRUE;

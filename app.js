@@ -4,6 +4,7 @@ const cors = require('cors'); // Thêm dòng này
 const path = require('path'); // Thêm dòng này
 require('dotenv').config();
 const productRoutes = require('./src/routes/productRoutes');
+const authRoutes = require('./src/routes/authRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'))); // Thêm dòng này
 
 // API Routes
+app.use('/api', authRoutes);
 app.use('/api', productRoutes);
 
 // Khởi động server

@@ -2,11 +2,8 @@
 -- DROP INDEX IF EXISTS agri.idx_qrcode_code;
 
 EXPLAIN ANALYZE
-SELECT * FROM agri.qrcode WHERE code='QR-MANGO-CHL-20251120-0001';
+SELECT * FROM agri.batch
 
 -- Tạo lại index và so sánh
 DROP INDEX IF EXISTS agri.idx_qrcode_code;
 CREATE INDEX IF NOT EXISTS idx_qrcode_code ON agri.qrcode(code);
-
-EXPLAIN ANALYZE
-SELECT * FROM agri.qrcode WHERE code='QR-MANGO-CHL-20251120-0001';

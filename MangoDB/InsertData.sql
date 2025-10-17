@@ -43,4 +43,3 @@ SELECT setval('agri.farm_farm_id_seq',             (SELECT max(farm_id)     FROM
 SELECT setval('agri.batch_batch_id_seq',           (SELECT max(batch_id)    FROM agri.batch));
 SELECT setval('agri.qrcode_qr_id_seq',             (SELECT max(qr_id)       FROM agri.qrcode));
 SELECT setval('agri.price_history_price_id_seq',   (SELECT max(price_id)    FROM agri.price_history));
-

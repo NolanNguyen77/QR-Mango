@@ -1,0 +1,41 @@
+[2025-10-15T00:37:09.273+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-15T00:37:09.307+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-14T23:31:44.767400+00:00 [queued]>
+[2025-10-15T00:37:09.315+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-14T23:31:44.767400+00:00 [queued]>
+[2025-10-15T00:37:09.316+0000] {taskinstance.py:2306} INFO - Starting attempt 4 of 4
+[2025-10-15T00:37:09.391+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): pg_dump_task> on 2025-10-14 23:31:44.767400+00:00
+[2025-10-15T00:37:09.400+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'backup_postgres_to_azure', 'pg_dump_task', 'manual__2025-10-14T23:31:44.767400+00:00', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/backup_db.py', '--cfg-path', '/tmp/tmpc92sec5s']
+[2025-10-15T00:37:09.402+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=671) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-15T00:37:09.402+0000] {standard_task_runner.py:91} INFO - Job 17: Subtask pg_dump_task
+[2025-10-15T00:37:09.403+0000] {standard_task_runner.py:63} INFO - Started process 672 to run task
+[2025-10-15T00:37:09.470+0000] {task_command.py:426} INFO - Running <TaskInstance: backup_postgres_to_azure.pg_dump_task manual__2025-10-14T23:31:44.767400+00:00 [running]> on host 3207cecf757d
+[2025-10-15T00:37:09.630+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='dataeng' AIRFLOW_CTX_DAG_ID='backup_postgres_to_azure' AIRFLOW_CTX_TASK_ID='pg_dump_task' AIRFLOW_CTX_EXECUTION_DATE='2025-10-14T23:31:44.767400+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-14T23:31:44.767400+00:00'
+[2025-10-15T00:37:09.631+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-15T00:37:09.650+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-10-15T00:37:09.657+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', "bash -c '/opt/***/scripts/pg_backup.sh'"]
+[2025-10-15T00:37:09.669+0000] {subprocess.py:86} INFO - Output:
+[2025-10-15T00:37:09.679+0000] {subprocess.py:93} INFO - [backup] Dumping MangoDB from localhost:5432 ...
+[2025-10-15T00:37:09.717+0000] {subprocess.py:93} INFO - pg_dump: error: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+[2025-10-15T00:37:09.718+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-10-15T00:37:09.719+0000] {subprocess.py:93} INFO - connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+[2025-10-15T00:37:09.719+0000] {subprocess.py:93} INFO - 	Is the server running on that host and accepting TCP/IP connections?
+[2025-10-15T00:37:09.720+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-10-15T00:37:09.721+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-15T00:37:09.736+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-10-15T00:37:09.740+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=backup_postgres_to_azure, task_id=pg_dump_task, run_id=manual__2025-10-14T23:31:44.767400+00:00, execution_date=20251014T233144, start_date=20251015T003709, end_date=20251015T003709
+[2025-10-15T00:37:09.792+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 17 for task pg_dump_task (Bash command failed. The command returned a non-zero exit code 1.; 672)
+[2025-10-15T00:37:09.818+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-10-15T00:37:09.846+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-15T00:37:09.854+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

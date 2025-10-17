@@ -1,0 +1,45 @@
+[2025-10-15T15:27:30.012+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-15T15:27:30.040+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: backup_postgres_to_azure.upload_to_azure manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T15:27:30.049+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: backup_postgres_to_azure.upload_to_azure manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T15:27:30.050+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-15T15:27:30.069+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): upload_to_azure> on 2025-10-15 11:51:07.275044+00:00
+[2025-10-15T15:27:30.076+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'backup_postgres_to_azure', 'upload_to_azure', 'manual__2025-10-15T11:51:07.275044+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/backup_db.py', '--cfg-path', '/tmp/tmp_9mkn_eo']
+[2025-10-15T15:27:30.078+0000] {standard_task_runner.py:91} INFO - Job 11: Subtask upload_to_azure
+[2025-10-15T15:27:30.078+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2194) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-15T15:27:30.079+0000] {standard_task_runner.py:63} INFO - Started process 2195 to run task
+[2025-10-15T15:27:30.125+0000] {task_command.py:426} INFO - Running <TaskInstance: backup_postgres_to_azure.upload_to_azure manual__2025-10-15T11:51:07.275044+00:00 [running]> on host 0df21cacda11
+[2025-10-15T15:27:30.249+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='dataeng' AIRFLOW_CTX_DAG_ID='backup_postgres_to_azure' AIRFLOW_CTX_TASK_ID='upload_to_azure' AIRFLOW_CTX_EXECUTION_DATE='2025-10-15T11:51:07.275044+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-15T11:51:07.275044+00:00'
+[2025-10-15T15:27:30.250+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-15T15:27:30.606+0000] {_universal.py:511} INFO - Request URL: 'https://qrmangodata.blob.core.windows.net/pg-backup/mangodb_20251015_152729.sql.gz'
+Request method: 'PUT'
+Request headers:
+    'Content-Length': '3640'
+    'x-ms-blob-type': 'REDACTED'
+    'x-ms-version': 'REDACTED'
+    'Content-Type': 'application/octet-stream'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.20.0 Python/3.12.3 (Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.36)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '76e3ad76-a9db-11f0-87b5-26aa588da6ed'
+    'Authorization': 'REDACTED'
+A body is sent with the request
+[2025-10-15T15:27:31.621+0000] {_universal.py:550} INFO - Response status: 201
+Response headers:
+    'Content-Length': '0'
+    'Content-MD5': 'REDACTED'
+    'Last-Modified': 'Wed, 15 Oct 2025 15:27:32 GMT'
+    'ETag': '"0x8DE0BFF5C0F5954"'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '2cea4c90-c01e-001e-6be8-3df38e000000'
+    'x-ms-client-request-id': '76e3ad76-a9db-11f0-87b5-26aa588da6ed'
+    'x-ms-version': 'REDACTED'
+    'x-ms-content-crc64': 'REDACTED'
+    'x-ms-request-server-encrypted': 'REDACTED'
+    'Date': 'Wed, 15 Oct 2025 15:27:31 GMT'
+[2025-10-15T15:27:31.623+0000] {logging_mixin.py:188} INFO - [upload] Uploaded mangodb_20251015_152729.sql.gz to container pg-backup
+[2025-10-15T15:27:31.627+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-15T15:27:31.629+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-15T15:27:31.643+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=backup_postgres_to_azure, task_id=upload_to_azure, run_id=manual__2025-10-15T11:51:07.275044+00:00, execution_date=20251015T115107, start_date=20251015T152730, end_date=20251015T152731
+[2025-10-15T15:27:31.703+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-15T15:27:31.728+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-15T15:27:31.736+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

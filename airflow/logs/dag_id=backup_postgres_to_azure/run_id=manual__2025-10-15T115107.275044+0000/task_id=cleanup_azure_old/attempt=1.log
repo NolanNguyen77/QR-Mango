@@ -1,0 +1,38 @@
+[2025-10-15T15:27:33.582+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-15T15:27:33.616+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: backup_postgres_to_azure.cleanup_azure_old manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T15:27:33.625+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: backup_postgres_to_azure.cleanup_azure_old manual__2025-10-15T11:51:07.275044+00:00 [queued]>
+[2025-10-15T15:27:33.625+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-15T15:27:33.673+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): cleanup_azure_old> on 2025-10-15 11:51:07.275044+00:00
+[2025-10-15T15:27:33.683+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'backup_postgres_to_azure', 'cleanup_azure_old', 'manual__2025-10-15T11:51:07.275044+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/backup_db.py', '--cfg-path', '/tmp/tmpppko3n4a']
+[2025-10-15T15:27:33.685+0000] {standard_task_runner.py:91} INFO - Job 15: Subtask cleanup_azure_old
+[2025-10-15T15:27:33.686+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2209) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-15T15:27:33.687+0000] {standard_task_runner.py:63} INFO - Started process 2210 to run task
+[2025-10-15T15:27:33.759+0000] {task_command.py:426} INFO - Running <TaskInstance: backup_postgres_to_azure.cleanup_azure_old manual__2025-10-15T11:51:07.275044+00:00 [running]> on host 0df21cacda11
+[2025-10-15T15:27:33.894+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='dataeng' AIRFLOW_CTX_DAG_ID='backup_postgres_to_azure' AIRFLOW_CTX_TASK_ID='cleanup_azure_old' AIRFLOW_CTX_EXECUTION_DATE='2025-10-15T11:51:07.275044+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-15T11:51:07.275044+00:00'
+[2025-10-15T15:27:33.895+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-15T15:27:33.988+0000] {_universal.py:514} INFO - Request URL: 'https://qrmangodata.blob.core.windows.net/pg-backup?restype=REDACTED&comp=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-version': 'REDACTED'
+    'Accept': 'application/xml'
+    'User-Agent': 'azsdk-python-storage-blob/12.20.0 Python/3.12.3 (Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.36)'
+    'x-ms-date': 'REDACTED'
+    'x-ms-client-request-id': '78e7e48e-a9db-11f0-a383-26aa588da6ed'
+    'Authorization': 'REDACTED'
+No body was attached to the request
+[2025-10-15T15:27:34.657+0000] {_universal.py:550} INFO - Response status: 200
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/xml'
+    'Server': 'Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0'
+    'x-ms-request-id': '1f4ebff2-a01e-0018-5ee8-3dc031000000'
+    'x-ms-client-request-id': '78e7e48e-a9db-11f0-a383-26aa588da6ed'
+    'x-ms-version': 'REDACTED'
+    'Date': 'Wed, 15 Oct 2025 15:27:35 GMT'
+[2025-10-15T15:27:34.666+0000] {logging_mixin.py:188} INFO - [cleanup] Deleted azure blobs (> 7 days): []
+[2025-10-15T15:27:34.666+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-15T15:27:34.667+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-15T15:27:34.678+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=backup_postgres_to_azure, task_id=cleanup_azure_old, run_id=manual__2025-10-15T11:51:07.275044+00:00, execution_date=20251015T115107, start_date=20251015T152733, end_date=20251015T152734
+[2025-10-15T15:27:34.744+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-15T15:27:34.784+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-15T15:27:34.788+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
